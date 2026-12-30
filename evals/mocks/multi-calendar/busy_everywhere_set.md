@@ -1,0 +1,1 @@
+{"calendar":{"account":"alex@example.org","provider":"google","calendarId":"alex@example.org"},"into":{"account":"alex@outlook.com","provider":"microsoft"},"on":true,"shows":"Your Google calendar's busy times now show in your Outlook calendar as private Busy blocks."}

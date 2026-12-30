@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-details
+execution:
+  prompt: "What's the join link and agenda for Thursday's design review?"
+graders:
+  - name: read the event whole
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__events_get

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-close-link
+execution:
+  prompt: "Close my open booking link for the intro call - go ahead, I don't need it any more."
+graders:
+  - name: closed the link
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__links_polls_close

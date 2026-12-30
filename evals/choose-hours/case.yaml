@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-hours
+execution:
+  prompt: What working hours have you got saved for me?
+graders:
+  - name: read the preferences
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__preferences_get

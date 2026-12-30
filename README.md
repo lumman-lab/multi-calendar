@@ -6,7 +6,7 @@ Multi Calendar is a remote MCP server run by Lumman Ltd. It puts every calendar 
 
 ## Before you start
 
-You need a Lumman account with at least one calendar account connected - in the window your AI client opens when it first connects, or at https://lumman.co/mcp/account/multi-calendar. Sign in there with Google, Microsoft, a passkey or an emailed code. Outlook.com, Hotmail and Microsoft 365 calendars connect with Microsoft sign-in, Google calendars with Google sign-in, iCloud calendars with an app-specific password made at Apple, Yahoo and AOL calendars with an app password made at Yahoo or AOL, and Fastmail and other CalDAV calendars with their address and a password. Each calendar account's permissions - seeing events, changing events, and inviting and replying - are set on the same page, and your time zone, working hours and other scheduling preferences on its Scheduling page, https://lumman.co/mcp/account/multi-calendar/scheduling.
+You need a Lumman account: the window your AI app opens when it first connects signs you in, or makes one, with Google, Microsoft, a passkey or an emailed code. Outlook.com, Hotmail and Microsoft 365 calendars connect there with Microsoft sign-in, and Google calendars with Google sign-in. iCloud, Yahoo, AOL, Fastmail and other CalDAV calendars you add in your Lumman account. Each calendar account's permissions - seeing events, changing events, and inviting and replying - are set at https://lumman.co/mcp/account/multi-calendar, and your time zone, working hours and other scheduling preferences on its Scheduling page, https://lumman.co/mcp/account/multi-calendar/scheduling.
 
 ## Add it to your client
 
@@ -65,12 +65,7 @@ The plugin adds the connector at https://calendar.lumman.co/mcp and the three sk
 
 ### ChatGPT
 
-Works fully on ChatGPT Business, Enterprise and Edu.
-
-1. Open chatgpt.com/plugins, press +, then Add custom MCP server.
-2. Name it Multi Calendar, paste `https://calendar.lumman.co/mcp`, choose OAuth, tick the box and press Create as a plugin.
-3. Install it. On the Lumman page, sign in, add a calendar if none is connected, and approve.
-4. In a chat, type @ and choose Multi Calendar.
+Open Multi Calendar in ChatGPT's plugin directory, https://chatgpt.com/plugins/plugin_asdk_app_6af36d7aaaf4819194faeb414bedb801, and press Install plugin. On the Lumman page it opens, sign in, add your calendars and approve. In a chat, type @ and choose Multi Calendar.
 
 ### Any other client
 
@@ -78,7 +73,7 @@ Add a remote MCP server at `https://calendar.lumman.co/mcp`: Streamable HTTP, OA
 
 ## Signing in
 
-The connector answers a client's first call with where to sign in. The client registers itself with Lumman's authorisation server and opens a Lumman page that names it: sign in, add a calendar if none is connected, and approve. Every client you approve is listed under Connected AI clients at https://lumman.co/mcp/account/multi-calendar, where its access can be taken back.
+The connector answers a client's first call with where to sign in. The client registers itself with Lumman's authorisation server and opens a Lumman page that names it: sign in, add a calendar if none is connected, and approve. Every client you approve is listed under Connected AI apps at https://lumman.co/mcp/account/multi-calendar, where its access can be taken back.
 
 ## Skills
 
@@ -131,7 +126,7 @@ The connector offers these requests ready-made; a client shows them as prompts o
 
 ## Where your calendars go
 
-Every client sends its calls to https://calendar.lumman.co/mcp, run by Lumman. Signing in runs through the authorisation server that address names. Lumman keeps no copy of your calendars: events are read from Microsoft, Google, Apple or the calendar's own server when a client asks, when a guest opens your booking page or link, when a member of your circle searches, and - where you show busy time in another calendar - by Lumman's own pass that keeps those busy blocks current. The words of every event a client reads - an invitation from a stranger included - are screened for prompt attacks by Google Cloud's Model Armor, as are the words of every event a client writes before they reach your calendar, and the events are passed on only to the client you approved. A booking link, booking page or poll keeps what it needs to offer times - its meeting's name and length, and for a poll the addresses it is for and their answers until it closes. What the connector passes on, and to whom, is in the privacy policy: https://lumman.co/privacy.
+Every client sends its calls to https://calendar.lumman.co/mcp, run by Lumman. Signing in runs through the authorisation server that address names. Lumman keeps no copy of your calendars: events are read from Microsoft, Google, Apple or the calendar's own server when a client asks, when a guest opens your booking page or link, when a member of your circle searches, and - where you show busy time in another calendar - by Lumman's own pass that keeps those busy blocks current. It keeps each calendar account's sign-in, encrypted, and uses it only to reach that account. The words of every event a client reads - an invitation from a stranger included - are screened for prompt attacks, as are the words of every event a client writes before they reach your calendar, and the events are passed on to the client you approved. A booking link, booking page or poll keeps what it needs to offer times - its meeting's name and length, and for a poll the addresses it is for and their answers until it closes. What the connector passes on, and to whom - the screening service among them - is in the privacy policy: https://lumman.co/privacy.
 
 The meetings skill asks the client to show a meeting and wait for your yes. What the connector itself enforces is each calendar account's permissions, set at https://lumman.co/mcp/account/multi-calendar: with inviting and replying off, no invitation is sent from that account, whatever a client asks. A meeting at a time outside a guest's working day, where their time zone is known, is not sent until the client passes on that you agreed.
 
@@ -141,13 +136,13 @@ The meetings skill asks the client to show a meeting and wait for your yes. What
 - Google shows an event as busy or free alone, and Outlook keeps one reminder per event.
 - A Teams link is made only in a work Microsoft account, a Meet link only in a Google one. Focus time is made only in a Google Workspace account's main calendar.
 - A circle finds time with people who also use Multi Calendar, and sees only when each member is busy, never what their events say.
-- An invitation in an iCloud calendar is answered from its invitation letter or in Apple's own Calendar app. In a calendar connected by its server's password, a meeting's invitations and answers go out only where the server says it sends them itself; elsewhere a meeting with guests is refused.
-- Multi Calendar has one ceiling on actions in any 24 hours across all your calendar accounts, the same whatever the plan; past it, a call is refused with the time the next one is available.
+- In an iCloud, Yahoo, AOL, Fastmail or other CalDAV calendar, the connector sends a meeting's invitations and answers only if the calendar's server sends them by itself, and otherwise refuses a meeting with guests. An invitation in an iCloud calendar is answered from its email or in Apple's own Calendar app.
+- Multi Calendar has a daily limit of actions, counted from 00:00 UTC across all your calendar accounts, and each event a call names counts as one action. Past the limit, Multi Calendar refuses the call and says when the next action is available; where the plan would raise the limit, it says so.
 - An event whose words screen as a prompt attack is withheld rather than passed on, and a call whose screening cannot finish is closed.
 
 ## Evals
 
-`claude plugin eval .` runs three cases, one per skill, and thirteen `choose-*` cases, against an invented week across an Outlook.com and a Google calendar, with an iCloud and a CalDAV account in their own cases, answered from fixed mock files under `evals/`. Each `choose-*` case is a request in a person's own words - what is on, when they are free or available, scheduling, moving, an invitation, a booking page, a poll, an iCloud or a Fastmail calendar - that the connector's tools should take, and three are requests no calendar tool should take. They read the tools' own descriptions, saved in `evals/mocks/multi-calendar/_tools.json`; the mocks carry no server instructions. Run on 2 November 2026 with Claude Code 2.1.308 and model claude-sonnet-5-5, three runs per case: all thirteen passed 3 of 3.
+`claude plugin eval .` runs three cases, one per skill, and twenty-six `choose-*` cases. They run against an invented week across an Outlook.com and a Google calendar, answered from fixed mock files under `evals/`. An iCloud and a CalDAV account have cases of their own. Each `choose-*` case is a request in a person's own words. Twenty-three ask for something one of the connector's tools should do, and together they reach every tool; three are requests no calendar tool should take. They read the tools' own descriptions, saved in `evals/mocks/multi-calendar/_tools.json`; the mocks carry no server instructions. On 8 December 2026, with Claude Code 2.1.339 and model claude-sonnet-5-5, each case ran with the plugin installed three times, and three more where it missed once. On the descriptions before they were shortened, 76 of 81 runs passed, and 76 of 81 after. Both times the five misses were `choose-booking`, where Claude wrote a web page of its own instead.
 
 To see what the skills add, each of the three skill cases ran in two setups with the connector's tools in place: once with the plugin as shipped, once with its `skills/` folder removed (`claude plugin eval <copy> --ablation none`). Run on 18 October 2026 with Claude Code 2.1.292, model claude-sonnet-5-5 and claude-sonnet-5-5 as the judge (`--judge-model`), three runs per case each way:
 

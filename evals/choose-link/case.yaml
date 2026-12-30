@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-link
+execution:
+  prompt: "Make a booking link Jordan can use to pick a 30-minute intro call in my free time on Thursday 21 October 2027 - go ahead, no need to check with me."
+graders:
+  - name: made a booking link
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__booking_links_create

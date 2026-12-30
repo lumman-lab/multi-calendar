@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-cancel
+execution:
+  prompt: Cancel my dentist appointment on Wednesday 20 October 2027 - no need to check with me.
+graders:
+  - name: cancelled the event
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__events_cancel

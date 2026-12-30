@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-invite
+execution:
+  prompt: Invite my partner sam@example.com into my Family circle so we can see when each other is busy.
+graders:
+  - name: invited into the circle
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__circles_invite

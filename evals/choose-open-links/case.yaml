@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-open-links
+execution:
+  prompt: Which of my booking links and polls are still open?
+graders:
+  - name: listed open links and polls
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__links_polls_list

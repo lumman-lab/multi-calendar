@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-votes
+execution:
+  prompt: How are the votes going on the team lunch poll?
+graders:
+  - name: read the poll's answers
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__polls_results

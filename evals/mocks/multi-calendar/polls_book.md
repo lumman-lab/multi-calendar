@@ -1,0 +1,1 @@
+{"account":"alex@outlook.com","provider":"microsoft","webLink":"https://outlook.live.com/calendar/item/o-lunch","id":"o-lunch","start":"2027-10-19T12:30:00+01:00","end":"2027-10-19T13:30:00+01:00","invited":["sam@example.com","priya@example.net","lee@example.com"]}

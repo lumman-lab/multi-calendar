@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-length
+execution:
+  prompt: From now on make my meetings 45 minutes long by default.
+graders:
+  - name: set the preferences
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__preferences_set

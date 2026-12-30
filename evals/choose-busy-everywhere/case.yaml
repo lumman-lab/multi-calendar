@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-busy-everywhere
+execution:
+  prompt: "Show my Outlook calendar alex@outlook.com as busy in my Google account alex@example.org - go ahead, I'm sure."
+graders:
+  - name: showed busy time across accounts
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__busy_everywhere_set

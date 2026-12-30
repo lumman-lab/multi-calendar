@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: choose-book-poll
+execution:
+  prompt: "Book the team lunch poll at 12:30 on 19 October 2027 - everyone can make it, so go ahead."
+graders:
+  - name: booked the poll's time
+    type: tool_used
+    tool: mcp__plugin_multi-calendar_multi-calendar__polls_book
