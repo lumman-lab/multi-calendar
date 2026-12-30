@@ -1,12 +1,11 @@
 {
   "name": "multi-calendar",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "Outlook.com, Microsoft 365, Google, iCloud, Yahoo, AOL, CalDAV: free time, events, bookings, polls.",
   "mcpServers": {
     "multi-calendar": {
       "type": "http",
-      "url": "https://calendar.lumman.co/mcp",
-      "oauth": { "enabled": true }
+      "url": "https://calendar.lumman.co/mcp"
     }
   }
 }
